@@ -11,7 +11,7 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-DBAddIn%20Addon-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planned%20(Phase%202)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Active%20(v0.9.7)-brightgreen.svg)]()
 
 ## 📖 概要
 
@@ -21,8 +21,8 @@
 
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
-> 本アドオンは現在設計・開発中（Phase 2 予定）の公開予定製品です。  
-> [DBAddIn 本体](https://github.com/Monaca-App/DBAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`DBAddIn_Access.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作予定）として提供されます。詳細マニュアルは **[Access 取扱説明書](./Manual/Access/Access取扱説明書.Md)** 、システム設計仕様は **DBAddIn設計仕様書.md** をご参照ください。
+> 本アドオンは **Active (v0.9.7)** 製品です。  
+> [DBAddIn 本体](https://github.com/Monaca-App/DBAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`DBAddIn_Access.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）として提供されます。詳細マニュアルは **[Access 取扱説明書](./Manual/Access/Access取扱説明書.Md)** 、システム設計仕様は **DBAddIn設計仕様書.md** をご参照ください。
 
 ---
 
@@ -31,13 +31,13 @@
 1. **既存 `.accdb` / `.mdb` 資産をそのまま自動化ラインへ統合**
    * 現場の共有フォルダやローカル PC 上の Access データベースへ、VBA コーディングなしで規格参照・測定値登録・過去データ抽出を行えます。
 2. **将来の基幹 RDB 移行を見据えた共通コマンド設計**
-   * 他の `DBAddIn_*` アドオンと完全に同一の 14 コマンド書式で記述できるため、将来 SQL Server / PostgreSQL へ移行する際も接続プロファイルを切り替えるだけでシーケンス資産をそのまま引き継げます。
+   * 他の `DBAddIn_*` アドオンと完全に同一の 15 コマンド書式で記述できるため、将来 SQL Server / PostgreSQL へ移行する際も接続プロファイルを切り替えるだけでシーケンス資産をそのまま引き継げます。
 3. **DPAPI パスワード保護 ＆ Read-Only ガード継承**
    * パスワード付き Access ファイルの認証情報も Windows DPAPI で保護。規格マスタ参照専用プロファイルには Read-Only ガードを設定して誤更新を防止できます。
 
 ---
 
-## 🔌 対応コマンド一覧（DBAddIn 共通 14 コマンド）
+## 🔌 対応コマンド一覧（DBAddIn 共通 15 コマンド）
 
 | コマンド群 | コマンド名 | Microsoft Access における主な動作・用途 |
 | :--- | :--- | :--- |
@@ -45,6 +45,7 @@
 | **ノーコード登録・参照** | `Db_Lookup` / `Db_InsertRow` / `Db_Upsert` | 規格マスタ取得、1 行登録、キー一致時の更新／新規登録 |
 | **抽出・統計・汎用 SQL** | `Db_SelectToRange` / `Db_Query` / `Db_Execute` / `Db_Scalar` | 抽出結果の 2 次元配列展開、パラメータ化クエリ実行 |
 | **バイナリ・同期** | `Db_InsertBlob` / `Db_SyncQueue` | OLE オブジェクト列へのバイナリ保存、退避キュー同期 |
+| **拡張方言 SQL** | `Db_NativeSql` | 当該 DB 固有の方言 SQL（ストアド・固有構文等）の直接実行 |
 
 ---
 
@@ -55,8 +56,8 @@
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須本体** | [DBAddIn](https://github.com/Monaca-App/DBAddIn)（または `TermAddIn` シーケンス統合環境） |
-| **使用プロバイダ** | `System.Data.OleDb`（Microsoft Access Database Engine［ACE］：Excel と同一ビット数） |
-| **対応ライセンス** | `DBAddIn_Access.License`（未配置時は 10 分間試用モード予定） |
+| **接続インタフェース / 必要ドライバ（別途導入）** | **必要ドライバ（OLE DB）**: **`Microsoft Access Database Engine (ACE OLEDB)`**（`Microsoft.ACE.OLEDB.12.0` / `16.0`、Excel と同一ビット数：32bit / 64bit）<br>**外部 ODBC ドライバ（ODBC 経由時）**: **`Microsoft Access Driver (*.mdb, *.accdb)`**（Excel と同一ビット数）<br>**ドライバ未導入・ビット数不一致時**: ローカル起動中の `DbEmulator` がドライバを自動シミュレート |
+| **対応ライセンス** | `DBAddIn_Access.License`（未配置時は 10 分間試用モード） |
 
 ---
 
