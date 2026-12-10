@@ -1,7 +1,13 @@
+; ==============================================================================
+; DB Macro Script: Access_NativeSql_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 TITLE, "Access 拡張特化 ネイティブ SQL サンプル (TOP / 集計)"
 ; Access 固有の TOP 構文および角括弧識別子を直接送信
 COMMAND, "ACCESS_NATIVE_DIAG"
 ,PARAM, PROFILE_NAME, Text, "接続プロファイル名", "Access_Line_Log"
+
 ,SEQUENCE, 010, Db_Open, "$PROFILE_NAME$"
 ,SEQUENCE, 020, Db_NativeSql, "access", "SELECT TOP 50 * FROM [qc_inspections] ORDER BY [id] DESC", "Query"
 ,SEQUENCE, 030, Db_Close
